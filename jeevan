@@ -1,0 +1,66 @@
+import pyautogui
+condition = """Enter your password to check its strength
+Please remember the following criteria to set a password:
+    -There must be at least 8 characters
+    -Must contain at least one uppercase letter
+    -Must contain at least one number
+    -Must contain at least one special character
+    -Must contain at least one lowercase letter"""
+pyautogui.alert(text=('Welcome to the password strength analyser').upper(), title='Password Strength Analyser', button='Start',button = "OK")
+lowercase = "abcdefghijklmnopqrstuvwxyz"
+uppercase = lowercase.upper()
+special = "!@#$%^&*()_+-={}|[]:;<>?,./"
+numbers = "1234567890"
+points = 0
+ff=[]
+missing = []
+
+password = pyautogui.password(text=condition, title='Password Strength Analyser', default='', mask = "*")
+
+# Check length
+if len(str(password)) >= 8:
+    points += 1
+    ff.append("password length is greater than 8")
+else:
+    missing.append(" At least 8 characters")
+
+# Check lowercase
+if any(ch in lowercase for ch in password):
+    points += 1
+    ff.append("Has lower case")
+else:
+    missing.append(" At least one lowercase letter")
+
+# Check uppercase
+if any(ch in uppercase for ch in password):
+    points += 1
+    ff.append("Has uppercase")
+else:
+    missing.append(" At least one uppercase letter")
+
+# Check special character
+if any(ch in special for ch in password):
+    points += 1
+    ff.append("Has special character")
+else:
+    missing.append(" At least one special character")
+
+# Check numbers
+if any(ch in numbers for ch in password):
+    points += 1
+    ff.append("Has number")
+else:
+    missing.append(" At least one number")
+
+print("\nPassword Strength Points:", points)
+fstring = f"""
+Your password strength score is {points} out of 5.
+Your password is missing the following criteria:
+\t-{'\n \t-'.join(missing)}
+Your met criteria are:
+\t-{'\n \t-'.join(ff)}
+"""
+if missing:
+    pyautogui.alert(text = fstring , title = "Password Strength Analyser", button = "OK")
+else:
+    pyautogui.alert(text = "\n Your password meets all criteria! Strong password!", title = "Password Strength Analyser", button = "OK")
